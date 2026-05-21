@@ -1,0 +1,178 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-width: 320px;
+  margin: 0;
+  background:
+    radial-gradient(circle at 12% 12%, rgba(6, 182, 212, 0.16), transparent 32rem),
+    radial-gradient(circle at 86% 8%, rgba(99, 102, 241, 0.12), transparent 30rem),
+    linear-gradient(135deg, #02040a 0%, #06111f 46%, #020617 100%);
+  color: #e5f6ff;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+::selection {
+  background: rgba(34, 211, 238, 0.35);
+  color: #f8fbff;
+}
+
+.glass-panel {
+  border: 1px solid rgba(125, 211, 252, 0.17);
+  background: linear-gradient(145deg, rgba(8, 24, 45, 0.72), rgba(7, 15, 29, 0.54));
+  box-shadow:
+    0 24px 80px rgba(0, 0, 0, 0.34),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(18px);
+}
+
+.holo-grid {
+  background-image:
+    linear-gradient(rgba(34, 211, 238, 0.09) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(34, 211, 238, 0.08) 1px, transparent 1px);
+  background-size: 38px 38px;
+  mask-image: linear-gradient(to bottom, transparent, black 12%, black 76%, transparent);
+}
+
+.tech-line {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  height: 1px;
+  transform-origin: left center;
+  background: linear-gradient(90deg, rgba(34, 211, 238, 0.82), rgba(59, 130, 246, 0.02));
+  box-shadow: 0 0 18px rgba(34, 211, 238, 0.5);
+}
+
+.holo-card {
+  transform-style: preserve-3d;
+  transition:
+    transform 260ms ease,
+    border-color 260ms ease,
+    box-shadow 260ms ease;
+}
+
+.holo-card:hover {
+  border-color: rgba(103, 232, 249, 0.5);
+  box-shadow:
+    0 28px 70px rgba(8, 145, 178, 0.22),
+    0 0 34px rgba(34, 211, 238, 0.2);
+}
+
+.keep-korean {
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+.industry-shell {
+  transform-style: preserve-3d;
+}
+
+.industry-shell::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(34, 211, 238, 0.06), transparent 18%, transparent 82%, rgba(56, 189, 248, 0.06)),
+    radial-gradient(circle at 58% 44%, rgba(34, 211, 238, 0.12), transparent 25rem);
+}
+
+.industry-panel {
+  position: relative;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 22px 70px rgba(0, 0, 0, 0.24);
+  transform-style: preserve-3d;
+  transition:
+    transform 240ms ease,
+    border-color 240ms ease,
+    box-shadow 240ms ease;
+}
+
+.industry-panel:hover {
+  border-color: rgba(56, 189, 248, 0.34);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.07),
+    0 28px 80px rgba(8, 145, 178, 0.16);
+}
+
+.industry-map-grid {
+  background-image:
+    linear-gradient(rgba(56, 189, 248, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(56, 189, 248, 0.055) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+.industry-cluster {
+  perspective: 900px;
+  transform-style: preserve-3d;
+  filter: saturate(1.15);
+}
+
+.cluster-orbit {
+  border: 1px dashed color-mix(in srgb, var(--cluster-color) 72%, transparent);
+  background: radial-gradient(circle, color-mix(in srgb, var(--cluster-color) 12%, transparent), transparent 68%);
+  box-shadow:
+    inset 0 0 34px color-mix(in srgb, var(--cluster-color) 13%, transparent),
+    0 0 44px color-mix(in srgb, var(--cluster-color) 14%, transparent);
+  transform: rotateX(58deg) rotateZ(-7deg);
+}
+
+.cluster-dot {
+  transform: translate(-50%, -50%);
+}
+
+.scanline::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(34, 211, 238, 0.06),
+    transparent
+  );
+  animation: scan 4.8s linear infinite;
+}
+
+@keyframes scan {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes float-slow {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -14px, 0);
+  }
+}
+
+.float-slow {
+  animation: float-slow 7s ease-in-out infinite;
+}
